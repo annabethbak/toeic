@@ -173,6 +173,10 @@ body.page .gnav a.full{grid-column:1/-1;text-align:center}
 .site-intro th,.site-intro td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
 .site-intro th{font-weight:700;background:var(--chip);color:var(--ink);white-space:nowrap}
 .site-intro td{color:var(--muted)}
+.site-intro table.parts td:first-child,.site-intro table.parts th:first-child{min-width:6.8em}
+.site-intro table.parts td:first-child b{display:block}
+.site-intro table.parts td:nth-child(2),.site-intro table.parts th:nth-child(2){width:3.2em;text-align:center}
+.site-intro table.parts td:last-child,.site-intro table.parts th:last-child{min-width:8.5em}
 .site-intro .ex{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:14.5px}
 .site-intro .ex p{margin:0 0 6px}
 .site-intro .ex p:last-child{margin:0}
