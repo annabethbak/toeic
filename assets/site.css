@@ -177,6 +177,14 @@ body.page .gnav a.full{grid-column:1/-1;text-align:center}
 .site-intro table.parts td:first-child b{display:block}
 .site-intro table.parts td:nth-child(2),.site-intro table.parts th:nth-child(2){width:3.2em;text-align:center}
 .site-intro table.parts td:last-child,.site-intro table.parts th:last-child{min-width:8.5em}
+.site-intro table.plan td:first-child{white-space:nowrap}
+.site-intro .tbl{overscroll-behavior-x:contain}
+.site-intro .tbl-hint{display:none}
+@media (max-width:600px){
+  .site-intro .tbl table{min-width:520px}
+  .site-intro .tbl table.parts{min-width:620px}
+  .site-intro .tbl-hint{display:block;font-size:12.5px;color:var(--muted);margin:-6px 0 14px}
+}
 .site-intro .ex{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:14.5px}
 .site-intro .ex p{margin:0 0 6px}
 .site-intro .ex p:last-child{margin:0}
