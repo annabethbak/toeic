@@ -246,6 +246,8 @@ function blank(){ return {start: null, picks: {}, played: {}, done: null, once: 
 function load(){ try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.picks) return Object.assign(blank(), v); } catch (e) {} return blank(); }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600); }
+/* GA4·Clarity(assets/analytics.js)로 모의고사 시작·제출·이탈 이벤트를 보낸다. */
+function e800Event(name, params){ try{ if(typeof window.e800Track==='function') window.e800Track(name, params||{}); }catch(e){} }
 const elapsed = () => S.start ? Math.floor(((S.done || Date.now()) - S.start) / 1000) : 0;
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const answered = () => ITEMS.filter(it => S.picks[it.id] !== undefined).length;
@@ -260,6 +262,7 @@ function playSet(pid){
   if (!files) { toast('음성 파일을 찾지 못했어요. 스크립트를 보며 풀어 주세요.'); return; }
   if (!S.done && S.once && S.played[pid]) { toast('실전 모드에서는 한 번만 들을 수 있어요.'); return; }
   playing = pid; if (!S.done) { S.played[pid] = 1; save(); } paintPlay();
+  e800Event('audio_play', {kind:'mock', id:pid});
   let i = 0;
   const next = () => {
     if (playing !== pid) return;
@@ -398,19 +401,27 @@ document.addEventListener('click', e => {
     if (el) { el.scrollIntoView({block: 'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } else toast('지금 보기 설정에서는 숨겨진 문항이에요.'); return; }
   const b = e.target.closest('[data-a]'); if (!b) return;
   switch (b.dataset.a) {
-    case 'start': S = blank(); S.once = $('#once').checked; S.start = Date.now(); save(); render(); document.getElementById('part1').scrollIntoView(); break;
-    case 'resume': document.getElementById('part1').scrollIntoView(); break;
+    case 'start': S = blank(); S.once = $('#once').checked; S.start = Date.now(); save(); e800Event('mock_start', {mode: S.once ? 'exam' : 'practice'}); render(); document.getElementById('part1').scrollIntoView(); break;
+    case 'resume': e800Event('mock_resume', {answered: answered()}); document.getElementById('part1').scrollIntoView(); break;
     case 'submit': confirmSubmit = true; $('#subBottom') && ($('#subBottom').innerHTML = submitHTML()); if (b.id === 'subbtn') document.getElementById('subBottom').scrollIntoView({block: 'center'}); break;
     case 'submitno': confirmSubmit = false; $('#subBottom').innerHTML = submitHTML(); break;
-    case 'submityes': confirmSubmit = false; stopAudio(); S.done = Date.now(); save(); render(); scrollTo(0, 0); break;
+    case 'submityes': {
+      confirmSubmit = false; stopAudio(); S.done = Date.now(); save();
+      const lcItems = ITEMS.filter(it => it.part <= 4), rcItems = ITEMS.filter(it => it.part >= 5);
+      const lc = lcItems.filter(it => S.picks[it.id] === it.a).length, rc = rcItems.filter(it => S.picks[it.id] === it.a).length;
+      e800Event('mock_submit', {answered: answered(), total: ITEMS.length, score: lc + rc, lc: lc, lc_total: lcItems.length, rc: rc, rc_total: rcItems.length, elapsed_sec: elapsed()});
+      render(); scrollTo(0, 0); break;
+    }
     case 'reset': confirmReset = true; keepScroll(render); break;
     case 'resetno': confirmReset = false; keepScroll(render); break;
-    case 'resetyes': confirmReset = false; stopAudio(); S = blank(); filter = 'all'; save(); render(); scrollTo(0, 0); break;
+    case 'resetyes': confirmReset = false; stopAudio(); S = blank(); filter = 'all'; save(); e800Event('mock_reset', {}); render(); scrollTo(0, 0); break;
   }
 });
 $('#once').addEventListener('change', e => { S.once = e.target.checked; save(); });
+window.addEventListener('pagehide', () => { try { if (S.start && !S.done) e800Event('mock_leave', {answered: answered(), elapsed_sec: elapsed()}); } catch (e) {} });
 render();
 </script>
+<script src="assets/analytics.js?v=9051b217" defer></script>
 <script src="assets/ads.js?v=c54966ad" defer></script>
 <script>if('serviceWorker' in navigator&&/(^|\.)english800\.kr$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
 </body>

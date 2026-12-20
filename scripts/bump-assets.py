@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""assets/site.css, assets/ads.js, 데이터·로직 파일(data-*.js, study-core.js, rc.json)을 고친 뒤 실행하세요.
+"""assets/site.css, assets/ads.js, assets/analytics.js, 데이터·로직 파일(data-*.js, study-core.js, rc.json)을 고친 뒤 실행하세요.
 각 파일 내용으로 버전(?v=…)을 만들어 모든 페이지의 링크에 붙입니다.
 브라우저가 예전 파일을 캐시에서 계속 쓰는 문제(예: 새 화면 + 옛 문제 데이터)를 막습니다."""
 import hashlib, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 h = lambda p: hashlib.sha1(p.read_bytes()).hexdigest()[:8]
-ver = {'assets/'+f: h(root/'assets'/f) for f in ('site.css', 'ads.js')}
+ver = {'assets/'+f: h(root/'assets'/f) for f in ('site.css', 'ads.js', 'analytics.js')}
 for f in ('data-words.js', 'data-lc.js', 'data-meta.js', 'data-audio.js', 'data-mock.js', 'data-mock-audio.js', 'study-core.js', 'rc.json'):
     if (root/f).exists(): ver[f] = h(root/f)
 n = 0
