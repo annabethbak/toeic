@@ -53,14 +53,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--omr);outline-offset:2px}
 .wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
-.brand{font-family:var(--f-disp);font-weight:700;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.top .wrap{display:flex;align-items:center;gap:6px 12px;padding-block:8px;flex-wrap:wrap}
+.brand{font-family:var(--f-disp);font-weight:700;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;cursor:pointer}
+.brand:hover .dot{box-shadow:0 0 0 5px var(--omr-soft)}
 .brand .dot{width:14px;height:14px;border-radius:50%;background:var(--omr);box-shadow:0 0 0 3px var(--omr-soft)}
 .sync{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-left:auto}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;width:100%;scrollbar-width:none}
-nav.tabs button{border:0;background:transparent;padding:6px 12px;border-radius:999px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:14px}
+nav.tabs button{border:0;background:transparent;padding:6px 12px;border-radius:999px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:14px;display:inline-flex;align-items:center;justify-content:center;min-height:40px;flex:none}
 nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--sheet)}
-main{padding-block:20px 60px;display:grid;gap:18px}
+main{padding-block:16px 60px;display:flex;flex-direction:column;gap:14px}
 h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0;letter-spacing:-.01em}
 h1{font-size:26px;line-height:1.25}
 h2{font-size:19px}
@@ -257,19 +258,100 @@ details.xd p{margin:6px 0 0}
 .backq{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:21;border:0;background:var(--ink);color:var(--sheet);border-radius:999px;padding:10px 16px;font-weight:700;box-shadow:0 6px 18px -6px rgba(0,0,0,.35)}
 @media (min-width:960px){.mob{display:none}.backq{display:none}}
 
+/* ===== 2026-12-22 UX·헛클릭 개선 ===== */
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--hdr,92px) + 6px)}
+.t-short{display:none}
+/* 홈: 접어 둔 첫 방문 안내 */
+.introfold{border:1px solid var(--line);border-radius:12px;background:var(--sheet);padding:0 14px}
+.introfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+.introfold>summary::-webkit-details-marker{display:none}
+.introfold>summary::before{content:"▸";font-family:var(--f-mono);font-size:13px;color:var(--omr);font-weight:600}
+.introfold[open]>summary::before{content:"▾"}
+.introfold[open]>summary{color:var(--ink)}
+.introfold .intro{padding:4px 0 14px;border-top:1px dashed var(--line);display:grid;gap:10px}
+.introfold .intro h2{font-size:16px;line-height:1.45}
+/* 홈: 루틴 카드 전체 클릭 + CTA */
+.goal-note{font-size:12px;color:var(--muted);font-weight:500}
+.task{position:relative;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.task:hover{border-color:var(--omr);background:var(--paper);box-shadow:0 4px 14px -10px rgba(20,25,60,.35)}
+.task:active{background:var(--omr-soft)}
+.task:focus-visible{outline:2px solid var(--omr);outline-offset:2px}
+.task .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:88px;flex:none;pointer-events:none}
+.task .btn.pri{min-height:48px;min-width:108px;font-size:15px;box-shadow:0 6px 14px -8px rgba(214,51,108,.7)}
+/* RC eyebrow: 날짜 선택 열기 버튼 */
+.eb-btn{border:0;background:transparent;padding:2px 0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left;min-height:26px}
+.eb-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.eb-btn .eb-caret{font-size:10px;letter-spacing:0}
+/* tip 안 가이드 링크 / 링크 없는 안내는 muted */
+.tip a.tip-link{color:var(--omr);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.tip a.tip-link:hover,.tip a.tip-link:focus-visible{color:var(--ink)}
+.tip.plain{border-left-color:var(--line)}
+.tip.plain b{color:var(--muted)}
+/* 파트 점프 */
+.rcbar{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;min-width:0}
+.partjump{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.partjump .pj-lab{font-size:12px;color:var(--muted);font-weight:600;margin-right:2px}
+.partjump a{display:inline-flex;align-items:center;min-height:32px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.partjump a:hover,.partjump a:focus-visible{border-color:var(--omr);color:var(--omr);background:var(--omr-soft)}
+a.part-head{text-decoration:none;color:inherit;cursor:pointer;align-items:center;min-height:36px}
+a.part-head h2{display:inline}
+a.part-head:hover h2,a.part-head:focus-visible h2{color:var(--omr)}
+.part-head .jump-mark{font-family:var(--f-mono);font-size:12px;color:var(--line);font-weight:600}
+a.part-head:hover .jump-mark{color:var(--omr)}
+/* 타이머: 숫자 영역도 시작/멈춤 */
+.rtimer .rt-tap{display:flex;align-items:center;gap:8px;flex:1;min-width:0;border:0;background:transparent;padding:4px 6px;margin:-4px 0;border-radius:8px;cursor:pointer;font:inherit;text-align:left;min-height:40px}
+.rtimer .rt-tap:hover{background:var(--chip)}
+.rtimer .rt-tap .rt-time{margin-right:0}
+.omrbox summary{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 0}
+.omrbox summary::before{content:"▸";font-size:11px;color:var(--muted)}
+.omrbox[open] summary::before{content:"▾"}
+/* RC/LC sticky 진행 바 */
+.sprog{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdr,92px) + 6px);z-index:4;display:flex;align-items:center;gap:10px;padding:5px 12px;margin-bottom:-4px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 18px -12px rgba(20,25,60,.45);font-size:12.5px;font-weight:600;color:var(--muted)}
+.sprog .sprog-lab b{font-family:var(--f-mono);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sprog .sprog-bar{flex:1;min-width:50px;height:6px;border-radius:99px;background:var(--chip);overflow:hidden}
+.sprog .sprog-bar i{display:block;height:100%;border-radius:99px;background:var(--omr);transition:width .2s}
+.sprog .sprog-done{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--know);background:var(--know-soft);border-radius:99px;padding:2px 8px}
+/* 모바일 상단 크롬 슬림화 */
+@media (max-width:640px){
+  .site-nav .in{flex-wrap:nowrap;padding-block:2px;gap:6px}
+  .site-nav .logo{display:none}
+  .site-nav ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;gap:2px;-webkit-overflow-scrolling:touch}
+  .site-nav ul::-webkit-scrollbar{display:none}
+  .site-nav a.l{display:inline-flex;align-items:center;min-height:36px;padding:3px 9px;font-size:13px;white-space:nowrap}
+  .top .wrap{padding-block:5px;gap:3px 10px}
+  .brand{font-size:16px;line-height:1.25}
+  .brand .dot{width:12px;height:12px}
+  .sync{font-size:10px;line-height:1.2}
+  nav.tabs{gap:2px}
+  nav.tabs button{padding:4px 8px;font-size:13px;min-height:40px}
+  .t-full{display:none}
+  .t-short{display:inline}
+  .task{flex-wrap:wrap;row-gap:10px}
+  .task .body{flex:1 1 calc(100% - 48px)}
+  .task .btn{flex:1 1 100%;width:100%}
+  .sprog{font-size:12px;padding:5px 10px}
+  main{padding-block:12px 48px;gap:12px}
+  .sheet{padding:15px}
+  .rcbar{gap:6px}
+  .partjump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;width:100%}
+  .partjump::-webkit-scrollbar{display:none}
+  .partjump .pj-lab{display:none}
+  .partjump a{flex:none;font-size:12px;padding:3px 9px}
+  .part-head .jump-mark{display:none}
+}
 
 </style>
 
 <nav class="site-nav" aria-label="사이트 메뉴"><div class="in"><a class="logo" href="index.html" aria-label="English800 — 25일 무료 영어 듣기·독해 학습">English800<small>25일 무료 영어 듣기·독해 학습</small></a><ul><li><a class="l go" href="index.html" aria-current="page">학습하기</a></li><li><a class="l go" href="mock.html">모의고사</a></li><li><a class="l" href="guide/index.html">학습 가이드</a></li><li><a class="l" href="about.html">소개</a></li><li><a class="l" href="contact.html">문의</a></li></ul></div></nav>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="dot"></span>English800</div>
+    <a class="brand" href="index.html" data-a="go" data-v="home" aria-label="English800 홈"><span class="dot"></span>English800</a>
     <div class="sync" id="sync">이 브라우저에 저장 중</div>
-    <nav class="tabs" role="tablist" id="tabs">
+    <nav class="tabs" role="tablist" id="tabs" aria-label="학습 메뉴">
       <button role="tab" data-v="home" aria-selected="true">오늘</button>
-      <button role="tab" data-v="vocab">단어 카드</button>
-      <button role="tab" data-v="lc">LC 풀기</button>
-      <button role="tab" data-v="rc">RC 풀기</button>
+      <button role="tab" data-v="vocab"><span class="t-full">단어 카드</span><span class="t-short">단어</span></button>
+      <button role="tab" data-v="lc"><span class="t-full">LC 풀기</span><span class="t-short">LC</span></button>
+      <button role="tab" data-v="rc"><span class="t-full">RC 풀기</span><span class="t-short">RC</span></button>
       <button role="tab" data-v="words">단어장</button>
       <button role="tab" data-v="notes">오답노트</button>
       <button role="tab" data-v="set">설정</button>
@@ -408,7 +490,7 @@ details.xd p{margin:6px 0 0}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="backq" id="backq" data-a="backq" hidden>↩ 문제로 돌아가기</button>
 
-<script src="assets/analytics.js?v=9051b217" defer></script>
+<script src="assets/analytics.js?v=c2a6cb5b" defer></script>
 <script src="assets/ads.js?v=c54966ad"></script>
 <script src="data-words.js?v=805e0c3d"></script>
 <script src="data-lc.js?v=9f533921"></script>
@@ -430,9 +512,9 @@ fetch('rc.json?v=b24bc804').then(r=>{ if(!r.ok) throw new Error(r.status); retur
 // 문항 버전·수정 이력은 data-meta.js의 QMETA. 채점·이관 규칙은 study-core.js.
 
 const TIPS = {
- p2:"<b>Part 2</b> 첫 단어(의문사)만은 반드시 잡으세요. 800점대는 '확인해 볼게요 / 아직 몰라요 / 이미 했어요' 같은 우회 응답과, 질문 단어를 그대로 반복하거나 발음이 비슷한 보기를 걸러내는 게 관건입니다.",
- p3:"<b>Part 3</b> 대화가 나오기 전에 문제 3개를 먼저 읽어 두세요. 정답은 대개 대화 순서대로 나오고, 본문 표현이 바뀌어 나옵니다(cracked → damaged).",
- p4:"<b>Part 4</b> 첫 문장에서 담화 종류(공지·전화 메시지·뉴스·투어)를 정하세요. 숫자와 'but' 뒤 정보는 함정으로 자주 나옵니다."
+ p2:"<b>Part 2</b> 첫 단어(의문사)만은 반드시 잡으세요. 800점대는 '확인해 볼게요 / 아직 몰라요 / 이미 했어요' 같은 우회 응답과, 질문 단어를 그대로 반복하거나 발음이 비슷한 보기를 걸러내는 게 관건입니다. <a class='tip-link' href='guide/part2.html'>Part 2 공략 가이드 →</a>",
+ p3:"<b>Part 3</b> 대화가 나오기 전에 문제 3개를 먼저 읽어 두세요. 정답은 대개 대화 순서대로 나오고, 본문 표현이 바뀌어 나옵니다(cracked → damaged). <a class='tip-link' href='guide/part3-4.html'>Part 3·4 공략 가이드 →</a>",
+ p4:"<b>Part 4</b> 첫 문장에서 담화 종류(공지·전화 메시지·뉴스·투어)를 정하세요. 숫자와 'but' 뒤 정보는 함정으로 자주 나옵니다. <a class='tip-link' href='guide/part3-4.html'>Part 3·4 공략 가이드 →</a>"
 };
 const CONTACT='worketoileforet@gmail.com';
 
@@ -728,10 +810,10 @@ function staleList(){
 
 /* ================= VIEWS ================= */
 let view='home', wordFilter='learning', wordQuery='', lcOverride=false, flipped=false, notesFilter='all';
-let rptOpen=null, rptQ=null, rptReason='answer', rptChosen=null, rptMemo='', backTo=null, omrOpen=null;
+let rptOpen=null, rptQ=null, rptReason='answer', rptChosen=null, rptMemo='', backTo=null, omrOpen=null, rcDayPickOpen=false, rcFlash=null, lcFlash=null;
 const rvPick={}, rvShown={};
 document.getElementById('tabs').addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(b) go(b.dataset.v); });
-function go(v){ const prev=view; view=v; stopAudio(); flipped=false; rptOpen=null; backTo=null; document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.v===v)); if(prev!==v) e800Event('study_view', {view:v, from:prev}); render(); window.scrollTo({top:0}); }
+function go(v){ const prev=view; view=v; stopAudio(); flipped=false; rptOpen=null; backTo=null; omrOpen=null; rcDayPickOpen=false; document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.v===v)); if(prev!==v) e800Event('study_view', {view:v, from:prev}); render(); window.scrollTo({top:0}); }
 
 function render(){
   if(!ready){ $('#app').classList.remove('wide'); $('#app').innerHTML='<section class="sheet empty" role="status"><b>계정 학습 기록을 불러오는 중…</b><span class="muted" style="font-size:13px">다른 기기에서 공부한 내용까지 합친 뒤 열려요. 몇 초면 끝나요.</span></section>'; return; }
@@ -773,19 +855,20 @@ function vHome(day){
   const studied=studiedDays(), doneDays=Object.values(S.days).filter(routineDone).length;
   const npd=S.set.newPerDay, wordDaysMin=Math.ceil(WORDS().length/npd), tmr=dueOn(addDays(t,1));
   const first=!anyStudy();
-  const intro=`<section class="sheet grid intro" style="gap:10px">
+  const intro=`<details class="introfold"><summary>처음이세요? 무료 스터디룸 사용법 보기</summary>
+      <div class="intro">
       <h2>700점대에서 800점을 목표로. 매일 정해진 단어·LC·RC를 공부하는 무료 스터디룸.</h2>
       <ul class="steps"><li><b>1. 단어 카드</b> 새 단어 ${npd}개 + 복습할 단어</li><li><b>2. LC 15문항</b> Part 2 ×6 · Part 3 ×2세트 · Part 4 ×1세트</li><li><b>3. RC 20문항</b> Part 5 ×8 · Part 6 ×4 · Part 7 ×8</li></ul>
       <p class="muted" style="margin:0;font-size:13.5px">'25일'은 LC·RC 문제 25개 학습일 과정이에요(달력 날짜가 아니라 실제로 푼 분량 기준). 단어 ${WORDS().length}개는 하루 새 단어 ${npd}개 기준으로 최소 ${wordDaysMin}학습일이 걸리고, 복습은 그 뒤에도 이어집니다. 점수 향상을 보장하지는 않아요.</p>
       <p class="muted" style="margin:0;font-size:13.5px">로그인 없이 쓸 수 있어요. 기록은 지금 쓰는 기기·브라우저에만 저장되고 자동 동기화는 없어요. 기기를 옮길 땐 설정의 <b>백업</b>으로 옮겨 주세요.</p>
-    </section>`;
+      </div></details>`;
   const title = vDone&&lDone&&rDone?'오늘 루틴 완료! 내일 또 만나요.':vDone&&lDone?'LC 끝. 마지막으로 RC 20문항!':vDone?'단어 끝. 이제 LC 15문항으로 귀를 깨워요.':first?'오늘은 단어 카드부터 시작해 보세요.':'오늘은 단어 카드부터 시작해요.';
   return `
   <section class="grid" style="gap:6px">
     <div class="eyebrow">${t.replace(/-/g,'.')} · 학습한 날 ${studied}일 · 하루 루틴 완료 ${doneDays}일</div>
     <h1>${title}</h1>
+    ${first?intro:''}
   </section>
-  ${first?intro:''}
   ${backupReminder()}
   ${first?'':`<section class="grid kpis">
     <div class="kpi"><div class="v">${streak}<small>일</small></div><div class="l">연속 학습</div></div>
@@ -794,28 +877,28 @@ function vHome(day){
     <div class="kpi"><div class="v">${rcAll.n?Math.round(rcAll.c/rcAll.n*100)+'<small>%</small>':'–'}</div><div class="l">RC 정답률 · 첫 풀이 ${rcAll.n}문항</div></div>
   </section>`}
   <section class="sheet grid" style="gap:14px">
-    <div class="row" style="justify-content:space-between"><h2>오늘의 루틴</h2><span class="chip pink">목표 LC 400+ / 총점 800</span></div>
+    <div class="row" style="justify-content:space-between;gap:4px 12px"><h2>오늘의 루틴</h2><span class="goal-note">목표 LC 400+ · 총점 800</span></div>
     <div class="tasks">
-      <div class="task ${vDone?'done':''}">
-        <div class="num">1</div>
+      <div class="task ${vDone?'done':''}" role="button" tabindex="0" data-a="go" data-v="vocab" aria-label="단어 카드 ${day.deck.length}장 ${vDone?'다시 보기':day.pos?'이어서 하기':'시작하기'}">
+        <div class="num" aria-hidden="true">1</div>
         <div class="body"><b>단어 카드 ${day.deck.length}장</b>
           <span class="muted" style="font-size:13px">새 단어 ${day.nw} · 복습 ${day.rv} · 알아요 ${day.k} · 몰라요 ${day.x} · 내일 복습 예정 ${tmr}</span>
           <div class="bar"><i style="width:${day.deck.length?Math.round(day.pos/day.deck.length*100):100}%"></i></div></div>
-        <button class="btn ${vDone?'ghost':'pri'}" data-a="go" data-v="vocab">${vDone?'다시 보기':day.pos?'이어서':'시작'}</button>
+        <span class="btn ${vDone?'ghost':'pri'}">${vDone?'다시 보기':day.pos?'이어서':'시작'}</span>
       </div>
-      <div class="task ${lDone?'done':''}">
-        <div class="num">2</div>
+      <div class="task ${lDone?'done':''}" role="button" tabindex="0" data-a="go" data-v="lc" aria-label="LC ${ls.total}문항 ${lDone?'결과 보기':ls.done?'이어서 하기':'시작하기'}">
+        <div class="num" aria-hidden="true">2</div>
         <div class="body"><b>LC ${ls.total}문항 · 과정 Day ${lp.i+1}/${LC_DAYS}${lp.rep?' (다시 풀기)':''}</b>
           <span class="muted" style="font-size:13px">Part 2 ×6 · Part 3 ×2세트 · Part 4 ×1세트 · ${ls.done?`${ls.done}/${ls.total} 풀이 · ${ls.c}/${ls.n} 정답`:'아직 시작 전'}</span>
           <div class="bar"><i style="width:${Math.round(ls.done/ls.total*100)}%"></i></div></div>
-        <button class="btn ${vDone&&!lDone?'pri':'ghost'}" data-a="go" data-v="lc">${lDone?'결과':ls.done?'이어서':'풀기'}</button>
+        <span class="btn ${vDone&&!lDone?'pri':'ghost'}">${lDone?'결과':ls.done?'이어서':'풀기'}</span>
       </div>
-      <div class="task ${rDone?'done':''}">
-        <div class="num">3</div>
+      <div class="task ${rDone?'done':''}" role="button" tabindex="0" data-a="rcgo" data-d="0" aria-label="RC 20문항 · 과정 Day ${rd} ${rDone?'결과 보기':rst.done?'이어서 하기':'시작하기'}">
+        <div class="num" aria-hidden="true">3</div>
         <div class="body"><b>RC 20문항 · 과정 Day ${rd}/25</b>
           <span class="muted" style="font-size:13px">Part 5 ×8 · Part 6 지문 1개 · Part 7 단일 지문 + ${rd%2?'이중':'삼중'} 지문 · ${rst.done?`${rst.done}/20 풀이 · ${rst.c}/${rst.n} 정답`:'권장 15분(자체 기준)'}</span>
           <div class="bar"><i style="width:${Math.round(rst.done/20*100)}%"></i></div></div>
-        <button class="btn ${vDone&&lDone&&!rDone?'pri':'ghost'}" data-a="rcgo" data-d="0">${rDone?'결과':rst.done?'이어서':'풀기'}</button>
+        <span class="btn ${vDone&&lDone&&!rDone?'pri':'ghost'}">${rDone?'결과':rst.done?'이어서':'풀기'}</span>
       </div>
     </div>
     <p class="muted" style="margin:0;font-size:12.5px">순서는 권장일 뿐이에요. LC·RC는 원하는 순서로 풀어도 돼요. 과정 Day는 이전 Day를 다 풀어야 다음으로 넘어가요(중간에 멈춘 Day부터 이어 풀기).</p>
@@ -1009,6 +1092,8 @@ function dayReportHTML(kind,list){
 }
 
 const practiceHelp=()=>`<p class="muted" style="margin:0;font-size:12.5px">보기를 고른 뒤 <b>정답 확인</b>을 눌러야 채점돼요. 확인 전에는 답을 바꿀 수 있어요.</p>`;
+// RC/LC 상단에 붙어 다니는 진행 바: 풀이 12/20 · 60%
+const sprogHTML=(lab,done,total)=>{ const pc=total?Math.round(done/total*100):0; return `<div class="sprog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="${lab} 풀이 진행률 ${done}/${total} (${pc}%)"><span class="sprog-lab">${lab} 풀이 <b>${done}/${total}</b> · ${pc}%</span><span class="sprog-bar" aria-hidden="true"><i style="width:${pc}%"></i></span>${done>=total?'<span class="sprog-done">완료</span>':''}</div>`; };
 
 /* ---------- LC ---------- */
 function vLC(day){
@@ -1018,16 +1103,17 @@ function vLC(day){
   const ctx={plan};
   const parts={2:[],3:[],4:[]}; items.forEach(it=>parts[it.part].push(it));
   const suggest = left>0 && !lcOverride ? `<section class="sheet tip row" style="justify-content:space-between;gap:8px 12px"><span style="min-width:0">단어 카드 ${left}장이 남았어요. 단어를 먼저 하면 LC에 나오는 표현이 익숙해져요(권장).</span><span class="row"><button class="btn" data-a="go" data-v="vocab">단어 먼저 하기</button><button class="btn ghost" data-a="lcskip">LC 바로 시작</button></span></section>`:'';
-  const head=`<section class="sheet grid" style="gap:10px">
+  const head=`<section class="sheet grid" style="gap:8px">
     <div class="row" style="justify-content:space-between"><div><div class="eyebrow">LC · 과정 Day ${plan.i+1} / ${LC_DAYS}${plan.rep?' · 다시 풀기':''}</div><h2>오늘의 ${qs.length}문항</h2></div>
     <div style="font-family:var(--f-disp);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums">${ss.c}<span class="muted" style="font-size:14px"> / ${ss.n} 정답</span></div></div>
+    <nav class="partjump" aria-label="파트 바로 가기"><span class="pj-lab">바로 가기</span><a href="#lc-part2">Part 2 1–6</a><a href="#lc-part3">Part 3 7–12</a><a href="#lc-part4">Part 4 13–15</a></nav>
     <label class="toggle">음성 속도 <select id="rate">${rateOpts()}</select></label>
     ${hasLcAudio()?`<p class="muted" style="margin:0;font-size:12.5px">LC 음성: 미리 만든 음성 파일(미국·영국·호주 억양)로 재생돼요.</p>`:!tts&&('speechSynthesis' in window)?`<p class="muted" style="margin:0;font-size:12.5px">${accentInfo()}.</p>`:''}
     ${practiceHelp()}
     ${omrBlock(qs.map((q,i)=>omrRow(q,i+1,qInfo(q).order,lcRec(q,plan),'lcpk',ctx)).join(''),qs.length,ss.done)}
     <label class="toggle"><input type="checkbox" id="p2text" ${S.set.showP2?'checked':''}> Part 2 보기 문장을 미리 보기 (실전에서는 보기가 인쇄되지 않아요)</label>
   </section>`;
-  const p2=`<section class="sheet"><div class="part-head"><h2>Part 2</h2><span class="muted">질의 응답 · 질문과 보기 (A)(B)(C)가 음성으로만 나옵니다</span></div><div class="tip" style="margin:10px 0 16px">${TIPS.p2}</div>
+  const p2=`<section class="sheet" id="lc-part2"><a class="part-head" href="#lc-part2"><h2>Part 2</h2><span class="muted">질의 응답 · 질문과 보기 (A)(B)(C)가 음성으로만 나옵니다</span><span class="jump-mark" aria-hidden="true">#</span></a><div class="tip" style="margin:10px 0 16px">${TIPS.p2}</div>
     ${parts[2].map(it=>qBlock(it.id, ++no, ctx)).join('')}</section>`;
   const setBlock=(it)=>{ const set=(it.part===3?P3:P4)[it.n]; const sid=it.id;
     const allDone=set.qs.every((_,j)=>{ const r=lcRec(sid+'-'+j,plan); return r && judge(sid+'-'+j,r)!=='stale'; });
@@ -1036,10 +1122,10 @@ function vLC(day){
       ${set.graphic?`<div class="graphic" role="table" aria-label="시각 자료"><b>${esc(set.graphic[0])}</b>${set.graphic.slice(1).map(g=>`<span>${esc(g)}</span>`).join('')}</div>`:''}
       ${set.qs.map((_,j)=>qBlock(sid+'-'+j, nums[j], ctx, true)).join('')}
       ${`<details class="script"><summary>스크립트 ${allDone?'보기':'(문제를 모두 푼 뒤 확인 권장)'}</summary>${scriptHTML(set.lines)}</details>`}</div>`; };
-  const p3=`<section class="sheet"><div class="part-head"><h2>Part 3</h2><span class="muted">짧은 대화</span></div><div class="tip" style="margin:10px 0 6px">${TIPS.p3}</div>${parts[3].map(setBlock).join('')}</section>`;
-  const p4=`<section class="sheet"><div class="part-head"><h2>Part 4</h2><span class="muted">짧은 담화</span></div><div class="tip" style="margin:10px 0 6px">${TIPS.p4}</div>${parts[4].map(setBlock).join('')}</section>`;
-  const done = ss.done>=qs.length ? `<section class="sheet grid" style="gap:8px"><h2>채점 결과 ${ss.c}/${ss.n}${ss.n?` (${Math.round(ss.c/ss.n*100)}%)`:''}</h2><p class="muted" style="margin:0">${ss.n&&ss.c/ss.n>=0.8?'정답률 80% 이상이에요. 틀린 문제는 스크립트를 보며 쉐도잉해 보세요.':'틀린 문제는 오답노트에 모였어요. 스크립트를 보며 다시 들어 보세요.'}</p><div class="row"><button class="btn" data-a="go" data-v="notes">오답노트</button><button class="btn ghost" data-a="go" data-v="home">대시보드</button></div></section>`:'';
-  return suggest+head+p2+p3+p4+done+dayReportHTML('lc',qs.map((q,i)=>({qid:q,no:i+1})));
+  const p3=`<section class="sheet" id="lc-part3"><a class="part-head" href="#lc-part3"><h2>Part 3</h2><span class="muted">짧은 대화</span><span class="jump-mark" aria-hidden="true">#</span></a><div class="tip" style="margin:10px 0 6px">${TIPS.p3}</div>${parts[3].map(setBlock).join('')}</section>`;
+  const p4=`<section class="sheet" id="lc-part4"><a class="part-head" href="#lc-part4"><h2>Part 4</h2><span class="muted">짧은 담화</span><span class="jump-mark" aria-hidden="true">#</span></a><div class="tip" style="margin:10px 0 6px">${TIPS.p4}</div>${parts[4].map(setBlock).join('')}</section>`;
+  const done = ss.done>=qs.length ? `<section class="sheet grid" id="lcresult" style="gap:8px"><h2>채점 결과 ${ss.c}/${ss.n}${ss.n?` (${Math.round(ss.c/ss.n*100)}%)`:''}</h2><p class="muted" style="margin:0">${ss.n&&ss.c/ss.n>=0.8?'정답률 80% 이상이에요. 틀린 문제는 스크립트를 보며 쉐도잉해 보세요.':'틀린 문제는 오답노트에 모였어요. 스크립트를 보며 다시 들어 보세요.'}</p><div class="row"><button class="btn" data-a="go" data-v="notes">오답노트</button><button class="btn ghost" data-a="go" data-v="home">대시보드</button></div></section>`:'';
+  return suggest+sprogHTML('LC',ss.done,qs.length)+head+p2+p3+p4+done+dayReportHTML('lc',qs.map((q,i)=>({qid:q,no:i+1})));
 }
 const rateOpts=()=>[[0.85,'느리게 0.85×'],[1,'보통 1.0×'],[1.15,'빠르게 1.15×']].map(([v,l])=>`<option value="${v}" ${S.set.rate===v?'selected':''}>${l}</option>`).join('');
 const scriptHTML=lines=>lines.map(([s,tx])=>`<p><span class="sp">${s==='N'?'':s}</span>${esc(tx)}</p>`).join('');
@@ -1077,6 +1163,7 @@ function commitLC(qid,c,unsure){
   if(ss.done>=ss.total){
     e800Event('lc_complete', {day:plan.i+1, correct:ss.c, total:ss.n, pct:ss.n?Math.round(ss.c/ss.n*100):0});
     e800Event('day_task_complete', {task:'lc'});
+    lcFlash=true;
   }
   if(!routineBefore && routineDone(day)) e800Event('routine_complete', {studied_days:studiedDays()});
   return true;
@@ -1131,11 +1218,11 @@ const rtLeft=k=>{ const [d,p]=k.split('-').map(Number); return rtTarget(d,p)-rtE
 const rtShow=k=>{ const l=rtLeft(k); return l>=0?rtFmt(l):'+'+rtFmt(-l); };
 function timerHTML(d,p){
   const k=d+'-'+p, st=rtSt(k), run=!!st.t0, used=st.acc>0||run;
-  return `<div class="rtimer${run?' run':''}${rtLeft(k)<0?' over':''}" data-tk="${k}"><span class="rt-lab">⏱ 목표 ${rtFmt(rtTarget(d,p))}</span><span class="rt-time" role="timer">${rtShow(k)}</span><button class="btn rt-go" data-a="rtgo" data-k="${k}" aria-pressed="${run}">${run?'멈춤':used?'계속':'시작'}</button><button class="btn ghost" data-a="rtreset" data-k="${k}" ${used?'':'disabled'}>다시</button></div>`;
+  return `<div class="rtimer${run?' run':''}${rtLeft(k)<0?' over':''}" data-tk="${k}"><button type="button" class="rt-tap" data-a="rtgo" data-k="${k}" aria-pressed="${run}" title="눌러서 타이머 시작/멈춤"><span class="rt-lab">⏱ 목표 ${rtFmt(rtTarget(d,p))}</span><span class="rt-time" role="timer">${rtShow(k)}</span></button><button class="btn rt-go" data-a="rtgo" data-k="${k}" aria-pressed="${run}">${run?'멈춤':used?'계속':'시작'}</button><button class="btn ghost" data-a="rtreset" data-k="${k}" ${used?'':'disabled'}>다시</button></div>`;
 }
 function rtPaint(){
   document.querySelectorAll('.rtimer').forEach(el=>{ const k=el.dataset.tk, st=rtSt(k);
-    el.querySelector('.rt-time').textContent=rtShow(k); el.classList.toggle('over',rtLeft(k)<0); el.classList.toggle('run',!!st.t0); });
+    el.querySelector('.rt-time').textContent=rtShow(k); el.classList.toggle('over',rtLeft(k)<0); el.classList.toggle('run',!!st.t0); const tp=el.querySelector('.rt-tap'); if(tp) tp.setAttribute('aria-pressed', !!st.t0); });
   const runK=Object.keys(rcTimers).find(k=>rcTimers[k].t0);
   let f=document.getElementById('rtfloat');
   if(runK){ if(!f){ f=document.createElement('div'); f.id='rtfloat'; f.setAttribute('role','status'); document.body.appendChild(f); }
@@ -1167,13 +1254,13 @@ function vRC(){
   const ctx={};
   const chips=[...Array(25)].map((_,k)=>{ const n=k+1, s=rcAnsweredCount(n); return `<button class="${s>=20?'full':s?'part':''}" aria-current="${n===d}" title="Day ${n}: ${s}/20" aria-label="Day ${n} ${s}/20" data-a="rcday" data-d="${n}">${n}</button>`; }).join('');
   const mins=rec.t0&&rec.t1?Math.round((rec.t1-rec.t0)/60000):null;
-  const head=`<section class="sheet grid" style="gap:12px">
-    <div class="row" style="justify-content:space-between"><div><div class="eyebrow">RC · 과정 Day ${d} / 25${d===today_d?' · 오늘':''}</div><h2>Part 5·6·7 20문항</h2>
+  const head=`<section class="sheet grid" style="gap:8px">
+    <div class="row" style="justify-content:space-between;gap:8px 16px"><div><button type="button" class="eyebrow eb-btn" data-a="rcdays" aria-expanded="${rcDayPickOpen?'true':'false'}" aria-controls="rcdaypick" title="다른 날짜 풀기 (25일치)">RC · 과정 Day ${d} / 25${d===today_d?' · 오늘':''}<span class="eb-caret" aria-hidden="true">▾</span></button><h2>Part 5·6·7 20문항</h2>
       <span class="muted" style="font-size:13px">Part 5 ×8 · Part 6 ×4 · Part 7 단일 지문 ×3 · ${items[10].docs.length===3?'삼중':'이중'} 지문 ×5 · 권장 15분(자체 기준)${mins!==null?` · 첫 풀이 소요 ${mins}분`:''}</span></div>
       <div style="font-family:var(--f-disp);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums">${st.c}<span class="muted" style="font-size:14px"> / ${st.n} 정답</span></div></div>
-    ${practiceHelp()}
+    <div class="rcbar"><nav class="partjump" aria-label="파트 바로 가기"><span class="pj-lab">바로 가기</span><a href="#rc-part5">Part 5 1–8</a><a href="#rc-part6">Part 6 9–12</a><a href="#rc-part7a">Part 7 단일 13–15</a><a href="#rc-part7b">Part 7 다중 16–20</a></nav>${practiceHelp()}</div>
     ${omrBlock(qs.map(x=>omrRow(x.qid,x.no,rcQ(x.qid).order,rcAns(x.qid),'rcpk',ctx)).join(''),20,st.done)}
-    <details><summary class="muted" style="cursor:pointer;font-size:13px;font-weight:600">다른 날짜 풀기 (25일치)</summary><div class="daypick" style="margin-top:10px">${chips}</div></details>
+    <details id="rcdaypick" ${rcDayPickOpen?'open':''}><summary class="muted" style="cursor:pointer;font-size:13px;font-weight:600">다른 날짜 풀기 (25일치)</summary><div class="daypick" style="margin-top:10px">${chips}</div></details>
   </section>`;
   const p5=items.map((it,i)=>it.t===5?rcQBlock(`r${d}-${i}-0`,noOf[`r${d}-${i}-0`],ctx):'').join('');
   const sets=t=>items.map((it,i)=>{ if(it.t!==t) return '';
@@ -1182,17 +1269,18 @@ function vRC(){
     const range=`Questions ${noOf[ids[0]]}–${noOf[ids[ids.length-1]]}`;
     return `<div class="rcset"><div class="passage" id="ps-${d}-${i}" tabindex="-1"><div class="muted" style="font-size:12.5px">${range} refer to the following ${esc(it.label.toLowerCase())}.</div>${it.docs.map(doc=>docHTML(doc,t===6?blanks:null)).join('')}</div>
       <div class="rcqs">${ids.map(qid=>rcQBlock(qid,noOf[qid],ctx)).join('')}</div></div>`; }).join('');
-  const done=st.done>=20?`<section class="sheet grid" style="gap:8px"><h2>Day ${d} 채점 결과 ${st.c}/${st.n}</h2><p class="muted" style="margin:0">${st.n&&st.c/st.n>=0.85?'정답률 85% 이상이에요.':st.n&&st.c/st.n>=0.7?'틀린 문제의 근거 문장을 다시 찾아보세요.':'오답노트에서 근거 문장과 해설을 다시 확인해 보세요.'}</p><div class="row">${d<25?`<button class="btn" data-a="rcday" data-d="${d+1}">Day ${d+1} 미리 풀기</button>`:''}<button class="btn ghost" data-a="go" data-v="notes">오답노트</button></div></section>`:'';
-  return head+`<section class="sheet p5"><div class="part-head"><h2>Part 5</h2><span class="muted">단문 빈칸 채우기 · 문항당 20초 목표</span></div>${timerHTML(d,5)}<div class="tip" style="margin:10px 0 16px"><b>Part 5</b> 해석보다 빈칸 앞뒤 구조(품사 자리, 수 일치, 시제 단서)를 먼저 보세요.</div>${p5}</section>`
-    +`<section class="sheet"><div class="part-head"><h2>Part 6</h2><span class="muted">장문 빈칸 채우기 · 문장 삽입 포함</span></div>${timerHTML(d,6)}${sets(6)}</section>`
-    +`<section class="sheet"><div class="part-head"><h2>Part 7</h2><span class="muted">단일 지문</span></div>${timerHTML(d,7)}${sets(7)}</section>`
-    +`<section class="sheet"><div class="part-head"><h2>Part 7</h2><span class="muted">다중 지문 · 두 문서를 연결하는 연계 문제에 주의</span></div>${timerHTML(d,8)}<div class="tip" style="margin:10px 0 0"><b>연계 문제</b> 날짜·금액·조건이 다른 문서에 나눠져 있어요. 해설의 '연계' 표시를 확인하세요.</div>${sets(8)}</section>`+done+dayReportHTML('rc',qs);
+  const done=st.done>=20?`<section class="sheet grid" id="rcresult" style="gap:8px"><h2>Day ${d} 채점 결과 ${st.c}/${st.n}</h2><p class="muted" style="margin:0">${st.n&&st.c/st.n>=0.85?'정답률 85% 이상이에요.':st.n&&st.c/st.n>=0.7?'틀린 문제의 근거 문장을 다시 찾아보세요.':'오답노트에서 근거 문장과 해설을 다시 확인해 보세요.'}</p><div class="row">${d<25?`<button class="btn" data-a="rcday" data-d="${d+1}">Day ${d+1} 미리 풀기</button>`:''}<button class="btn ghost" data-a="go" data-v="notes">오답노트</button></div></section>`:'';
+  return sprogHTML('RC',st.done,20)+head+`<section class="sheet p5" id="rc-part5"><a class="part-head" href="#rc-part5"><h2>Part 5</h2><span class="muted">단문 빈칸 채우기 · 문항당 20초 목표</span><span class="jump-mark" aria-hidden="true">#</span></a>${timerHTML(d,5)}<div class="tip" style="margin:10px 0 16px"><b>Part 5</b> 해석보다 빈칸 앞뒤 구조(품사 자리, 수 일치, 시제 단서)를 먼저 보세요. <a class="tip-link" href="guide/part5-speed.html">Part 5 시간 줄이는 법 가이드 →</a></div>${p5}</section>`
+    +`<section class="sheet" id="rc-part6"><a class="part-head" href="#rc-part6"><h2>Part 6</h2><span class="muted">장문 빈칸 채우기 · 문장 삽입 포함</span><span class="jump-mark" aria-hidden="true">#</span></a>${timerHTML(d,6)}${sets(6)}</section>`
+    +`<section class="sheet" id="rc-part7a"><a class="part-head" href="#rc-part7a"><h2>Part 7</h2><span class="muted">단일 지문</span><span class="jump-mark" aria-hidden="true">#</span></a>${timerHTML(d,7)}${sets(7)}</section>`
+    +`<section class="sheet" id="rc-part7b"><a class="part-head" href="#rc-part7b"><h2>Part 7</h2><span class="muted">다중 지문 · 두 문서를 연결하는 연계 문제에 주의</span><span class="jump-mark" aria-hidden="true">#</span></a>${timerHTML(d,8)}<div class="tip" style="margin:10px 0 0"><b>연계 문제</b> 날짜·금액·조건이 다른 문서에 나눠져 있어요. 해설의 '연계' 표시를 확인하세요. <a class="tip-link" href="guide/part7.html">Part 7 공략 가이드 →</a></div>${sets(8)}</section>`+done+dayReportHTML('rc',qs);
 }
 function commitRC(qid,c,unsure){
   const prev=rcAns(qid);
   if(prev && judge(qid,prev)!=='stale') return false;
   const d=+qid.slice(1).split('-')[0], rec=rcRec(d), td=S.days[today()];
   const routineBefore=td?routineDone(td):false;
+  const prevN=Object.keys(rec.a).length;
   if(prev){ rec.old=rec.old||{}; (rec.old[qid]=rec.old[qid]||[]).push({c:prev.c,v:prev.v}); }
   if(!rec.t0) rec.t0=Date.now();
   rec.a[qid]=c; const v=vOf(qid); if(v>1){ rec.av=rec.av||{}; rec.av[qid]=v; } else if(rec.av) delete rec.av[qid];
@@ -1201,10 +1289,12 @@ function commitRC(qid,c,unsure){
   afterCommit(qid,c,v,unsure);
   const ok=C.grade(QMETA,qid,c,v,ansIdx(qid)), rcN=Object.keys(rec.a).length, st=rcStats(d);
   e800Event('rc_answer', {qid:qid, day:d, type:rcQ(qid).it.t, correct:!!ok, unsure:!!unsure, done:rcN, total:20});
+  if(rcN>prevN && rcN%5===0 && rcN<20) e800Event('rc_progress', {day:d, done:rcN, total:20, pct:rcN*5, correct:st.c});
   if(rcN>=20){
     const mins=rec.t0&&rec.t1?Math.round((rec.t1-rec.t0)/60000):null;
     e800Event('rc_complete', {day:d, correct:st.c, total:st.n, minutes:mins});
     if(d===rcPlan()) e800Event('day_task_complete', {task:'rc'});
+    if(rcN>prevN) rcFlash=d;
   }
   if(td && !routineBefore && routineDone(td)) e800Event('routine_complete', {studied_days:studiedDays()});
   return true;
@@ -1273,7 +1363,7 @@ function reviewCard(qid,flags){
 function rvCheck(qid){
   const c=rvPick[qid]; if(c===undefined) return;
   const fix=staleList().includes(qid), v=vOf(qid);
-  if(fix){ (qid[0]==='r'?commitRC:commitLC)(qid,c,false); }
+  if(fix){ (qid[0]==='r'?commitRC:commitLC)(qid,c,false); rcFlash=null; lcFlash=null; }
   else { const ok=C.grade(QMETA,qid,c,v,ansIdx(qid)); (S.rv[qid]=S.rv[qid]||[]).push({d:today(),c,v,ok}); }
   rvShown[qid]={c,ok:C.grade(QMETA,qid,c,v,ansIdx(qid)),f:notesFilter}; delete rvPick[qid];
   save(); keepScroll(render);
@@ -1305,8 +1395,8 @@ function vSet(){
     <h2>설정</h2>
     <label class="row"><span style="min-width:150px">하루 새 단어 수</span><select id="npd">${[10,15,20,30].map(n=>`<option ${S.set.newPerDay===n?'selected':''}>${n}</option>`).join('')}</select></label>
     <label class="row"><span style="min-width:150px">음성 속도</span><select id="rate">${rateOpts()}</select></label>
-    <div class="tip"><b>단어 복습 규칙</b> 알아요 → 다음 복습 1→3→7→14일 뒤(하루 한 단계까지), 몰라요 → 다음 날 다시 + 한 단계 내려감. 14일 단계부터는 '장기 복습 중'으로 계속 확인해요. 이 간격은 이 사이트의 기본 규칙이며 개인별 최적 간격이라는 뜻은 아니에요. 이전 버전에서 외움 체크된 단어는 '복습 제외'로 그대로 두었어요.</div>
-    <div class="tip"><b>문항 안내</b> LC는 25일 × 15문항(375문항, Part 2·3·4, 시각 자료 연계 포함), RC는 25일 × 20문항(500문항, Part 5·6·7, 이중·삼중 지문 포함)이며 25일 과정 안에서 같은 문항이 다시 나오지 않습니다. 과정 Day는 이전 Day를 다 풀어야 다음 Day로 넘어가요. 단어는 800점대 어휘 ${WORDS().length}개입니다. LC·RC 모두 ETS 공식 기출이 아닌 새로 만든 연습 문제입니다. 사진이 필요한 Part 1은 포함하지 않았어요.</div>
+    <div class="tip plain"><b>단어 복습 규칙</b> 알아요 → 다음 복습 1→3→7→14일 뒤(하루 한 단계까지), 몰라요 → 다음 날 다시 + 한 단계 내려감. 14일 단계부터는 '장기 복습 중'으로 계속 확인해요. 이 간격은 이 사이트의 기본 규칙이며 개인별 최적 간격이라는 뜻은 아니에요. 이전 버전에서 외움 체크된 단어는 '복습 제외'로 그대로 두었어요.</div>
+    <div class="tip plain"><b>문항 안내</b> LC는 25일 × 15문항(375문항, Part 2·3·4, 시각 자료 연계 포함), RC는 25일 × 20문항(500문항, Part 5·6·7, 이중·삼중 지문 포함)이며 25일 과정 안에서 같은 문항이 다시 나오지 않습니다. 과정 Day는 이전 Day를 다 풀어야 다음 Day로 넘어가요. 단어는 800점대 어휘 ${WORDS().length}개입니다. LC·RC 모두 ETS 공식 기출이 아닌 새로 만든 연습 문제입니다. 사진이 필요한 Part 1은 포함하지 않았어요.</div>
     <div class="row">${confirmReset?`<span>모든 기록을 지울까요?</span><button class="btn" style="border-color:var(--dunno);color:var(--dunno)" data-a="resetyes">네, 초기화</button><button class="btn ghost" data-a="resetno">취소</button>`:`<button class="btn ghost" data-a="resetask">학습 기록 초기화</button>`}</div>
   </section>`+vBackup();
 }
@@ -1400,7 +1490,7 @@ function vBackup(){
 
 /* ---------- 답안지(OMR) ---------- */
 function omrBlock(rows,total,done){
-  const open = omrOpen===null ? window.innerWidth>=720 : omrOpen;
+  const open = omrOpen===true;
   return `<details class="omrbox" ${open?'open':''}><summary class="muted">답안지 · ${done}/${total} 풀이</summary><div class="omr2" aria-label="답안지">${rows}</div>
     <p class="muted" style="margin:6px 0 0;font-size:12.5px">번호를 누르면 그 문제로 이동해요. 답안지 칸으로도 고를 수 있어요.</p></details>`;
 }
@@ -1418,16 +1508,18 @@ function setPick(qid,c){ S.pk[qid]=Object.assign({},S.pk[qid],{c}); save(true); 
 async function copyText(text){ try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; } }catch(e){} return false; }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]'); if(!el||el.disabled) return;
+  if(el.tagName==='A' && el.hasAttribute('href')) e.preventDefault();
   const a=el.dataset.a, q=el.dataset.q;
   switch(a){
     case 'go': go(el.dataset.v); break;
     case 'rcgo': rcDay=+el.dataset.d||null; go('rc'); break;
-    case 'rcday': rcDay=+el.dataset.d; rptOpen=null; stopAudio(); e800Event('day_select', {mode:'rc', day:rcDay}); render(); window.scrollTo({top:0}); break;
+    case 'rcday': rcDay=+el.dataset.d; rcDayPickOpen=false; rptOpen=null; stopAudio(); e800Event('day_select', {mode:'rc', day:rcDay}); render(); window.scrollTo({top:0}); break;
+    case 'rcdays': { rcDayPickOpen=true; el.setAttribute('aria-expanded','true'); const dt=document.getElementById('rcdaypick'); if(dt){ dt.open=true; dt.scrollIntoView({behavior:'smooth',block:'nearest'}); const sm=dt.querySelector('summary'); if(sm) try{ sm.focus({preventScroll:true}); }catch(_){} } break; }
     case 'lcskip': lcOverride=true; render(); break;
     case 'lcpk': case 'rcpk': setPick(q,+el.dataset.o); break;
     case 'ans': case 'ansrc': setPick(q,+el.dataset.o); break;
-    case 'lccheck': { const p=S.pk[q]; if(p&&commitLC(q,p.c,p.u)){ save(); keepScroll(render); } break; }
-    case 'rccheck': { const p=S.pk[q]; if(p&&commitRC(q,p.c,p.u)){ rtAutoStop(q); save(); keepScroll(render); } break; }
+    case 'lccheck': { const p=S.pk[q]; if(p&&commitLC(q,p.c,p.u)){ save(); keepScroll(render); if(lcFlash){ lcFlash=null; flashResult('lcresult', 'LC 15문항 완료! 채점 결과를 확인하세요'); } } break; }
+    case 'rccheck': { const p=S.pk[q]; if(p&&commitRC(q,p.c,p.u)){ rtAutoStop(q); save(); keepScroll(render); if(rcFlash){ const fd=rcFlash; rcFlash=null; flashResult('rcresult', `Day ${fd} 20문항 완료! 채점 결과를 확인하세요`); } } break; }
     case 'rtgo': rtToggle(el.dataset.k); if(view==='rc') keepScroll(render); else rtPaint(); break;
     case 'rtreset': rtReset(el.dataset.k); keepScroll(render); break;
     case 'jump': { const t=document.getElementById('q-'+q); if(t){ t.scrollIntoView({behavior:'smooth',block:'center'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); const b=t.querySelector('.opt:not(:disabled)'); if(b) try{ b.focus({preventScroll:true}); }catch(_){} } break; }
@@ -1464,7 +1556,7 @@ document.addEventListener('click',e=>{
   }
 });
 function speakSet(sid,pid){ const [p,n]=sid.split('-'); const set=(p==='p3'?P3:P4)[+n]; speak([['N',set.intro], ...set.lines], pid||sid); }
-document.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('omrbox')) omrOpen=e.target.open; },true);
+document.addEventListener('toggle',e=>{ if(!e.target.classList) return; if(e.target.classList.contains('omrbox')) omrOpen=e.target.open; else if(e.target.id==='rcdaypick'){ rcDayPickOpen=e.target.open; const eb=document.querySelector('.eb-btn'); if(eb) eb.setAttribute('aria-expanded', String(!!e.target.open)); } },true);
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='bkin'){ const f=t.files&&t.files[0]; t.value=''; if(f) f.text().then(startImport,()=>toast('백업 내용을 읽을 수 없어요. 지금 기록은 그대로예요')); return; }
@@ -1482,6 +1574,22 @@ document.addEventListener('input',e=>{
   wordQuery=e.target.value; clearTimeout(window._wq);
   window._wq=setTimeout(()=>{ render(); const i=$('#wq'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } },250);
 });
+
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter' && e.key!==' ') return;
+  const el=e.target.closest && e.target.closest('[data-a][role="button"]'); if(!el) return;
+  e.preventDefault(); el.click();
+});
+// 완료 시 결과 시트로 부드럽게 이동 + 토스트
+function flashResult(id,msg){
+  const target=document.getElementById(id); if(!target) return;
+  toast(msg);
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(()=>{ try{ target.scrollIntoView({behavior:reduce?'auto':'smooth', block:'center'}); }catch(e){ target.scrollIntoView(); } });
+}
+// sticky 진행 바·파트 앵커가 머리말에 가리지 않도록 머리말 높이를 CSS 변수로 넘긴다
+function setHdrVar(){ const h=document.querySelector('header.top'); if(h) document.documentElement.style.setProperty('--hdr', Math.round(h.getBoundingClientRect().height)+'px'); }
+setHdrVar(); addEventListener('resize', setHdrVar); addEventListener('load', setHdrVar);
 
 window.addEventListener('pagehide', ()=>{
   try{
