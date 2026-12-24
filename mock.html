@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=8ebe1a8b">
+<link rel="stylesheet" href="assets/site.css?v=d37d5b79">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8541021859032223" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "English800", "item": "https://english800.kr/"}, {"@type": "ListItem", "position": 2, "name": "실전 모의고사", "item": "https://english800.kr/mock.html"}]}, {"@type": "WebPage", "name": "실전 모의고사 1회: 하프 100문항", "url": "https://english800.kr/mock.html", "inLanguage": "ko", "isPartOf": {"@id": "https://english800.kr/#website"}}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -150,6 +150,26 @@ details.script summary{cursor:pointer;color:var(--muted);font-weight:600}
 .toast.show{opacity:1}
 [hidden]{display:none!important}
 @media (max-width:520px){.kpis{grid-template-columns:1fr 1fr}.kpis .kpi:first-child{grid-column:1/-1}}
+/* 모의고사 안내 정적 영역(시험을 푸는 동안에는 render()가 숨긴다) */
+#mock-guide{display:grid;gap:12px}
+#mock-guide h3{margin:10px 0 0;font-size:16px;line-height:1.4}
+#mock-guide p,#mock-guide li{font-size:14px;color:var(--muted);margin:0}
+#mock-guide p b,#mock-guide li b{color:var(--ink)}
+#mock-guide ul,#mock-guide ol{margin:0;padding-left:1.25em;display:grid;gap:4px}
+#mock-guide .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#mock-guide table.plan{min-width:540px}
+#mock-guide table.plan th:first-child,#mock-guide table.plan td:first-child{white-space:nowrap}
+#mock-guide table.plan td:nth-child(3),#mock-guide table.plan th:nth-child(3){white-space:nowrap}
+#mock-guide .ex{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+#mock-guide .ex p{color:var(--ink)}
+#mock-guide .ex .en{overflow-wrap:anywhere}
+#mock-guide .ok{color:var(--know);font-weight:700}
+#mock-guide .no{color:var(--dunno);font-weight:600}
+#mock-guide .ko{color:var(--muted);font-size:13.5px}
+#mock-guide details{border-top:1px solid var(--line);padding-top:8px}
+#mock-guide summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--omr)}
+#mock-guide details p{margin:6px 0 0}
+#mock-guide a{color:var(--omr);text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -191,6 +211,82 @@ details.script summary{cursor:pointer;color:var(--muted);font-weight:600}
   <section class="sheet" id="result" hidden style="display:grid;gap:14px"></section>
   <div id="exam" hidden></div>
   <section class="sheet" id="omr" hidden style="scroll-margin-top:110px"></section>
+  <section class="sheet" id="mock-guide" aria-labelledby="mock-guide-h">
+    <div class="eyebrow">모의고사 안내</div>
+    <h2 id="mock-guide-h">실전 모의고사 1회 구성과 채점 기준</h2>
+    <p>이 모의고사는 TOEIC® 시험과 같은 순서로 LC 50문항과 RC 50문항, 모두 100문항을 60분 동안 푸는 하프 모의고사입니다. 아래 표의 문항 수는 이 페이지가 실제로 불러오는 <b>100문항을 파트별로 직접 센 값</b>입니다. 시작하기 전에 구성을 확인하거나, 시험을 마친 뒤 복습 순서를 정할 때 참고하세요.</p>
+
+    <h3>파트별 구성 (총 100문항 · 권장 60분)</h3>
+    <div class="tbl"><table class="plan">
+      <thead><tr><th>파트</th><th>내용</th><th style="text-align:right">문항</th><th>연습 기준 시간</th></tr></thead>
+      <tbody>
+        <tr><td>Part 1</td><td>그림 묘사 — 사진 대신 직접 그린 그림 3컷</td><td class="n">3</td><td rowspan="4">음성 진행에 따름<br>(LC 약 25분)</td></tr>
+        <tr><td>Part 2</td><td>질의응답</td><td class="n">14</td></tr>
+        <tr><td>Part 3</td><td>짧은 대화 — 6세트 × 3문항 (3인 대화·시각 자료 포함)</td><td class="n">18</td></tr>
+        <tr><td>Part 4</td><td>짧은 담화 — 5세트 × 3문항 (시각 자료 포함)</td><td class="n">15</td></tr>
+        <tr><td colspan="2"><b>LC 소계</b></td><td class="n"><b>50</b></td><td>약 25분</td></tr>
+        <tr><td>Part 5</td><td>단문 빈칸</td><td class="n">15</td><td>약 5분 (문항당 20초)</td></tr>
+        <tr><td>Part 6</td><td>장문 빈칸 — 2지문 × 4문항 (문장 넣기 포함)</td><td class="n">8</td><td>약 4분</td></tr>
+        <tr><td>Part 7</td><td>독해 — 8세트: 단일 지문 6세트 17문항, 이중 지문 1세트 5문항, 삼중 지문 1세트 5문항</td><td class="n">27</td><td>약 24분</td></tr>
+        <tr><td colspan="2"><b>RC 소계</b></td><td class="n"><b>50</b></td><td>약 35분</td></tr>
+        <tr><td colspan="2"><b>전체</b></td><td class="n"><b>100</b></td><td><b>60분</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">표의 시간은 공식 기준이 아니라 연습할 때 목표로 쓰는 배분입니다. 실제 TOEIC® 시험은 200문항·120분이고, 이 모의고사는 그 절반 크기와 60분으로 줄여 만든 것입니다.</p>
+
+    <h3>채점 방식과 목표 점수대별 참고 기준</h3>
+    <p>제출하면 100문항을 한꺼번에 채점해 <b>전체·LC·RC 정답 수</b>, 파트별 정답 수, 걸린 시간을 보여 줍니다. 실제 시험 점수로 바꾼 예상 점수는 알려 드리지 않습니다. 공식 점수 환산표는 문항 난이도별 배점이 달라 정답 수만으로 계산할 수 없기 때문입니다.</p>
+    <div class="tbl"><table class="plan">
+      <thead><tr><th>목표 점수대</th><th>LC 정답률 참고</th><th>RC 정답률 참고</th><th>이 모의고사 참고 기준</th></tr></thead>
+      <tbody>
+        <tr><td>600점대</td><td>60% 안팎</td><td>55% 안팎</td><td>LC 30/50 · RC 28/50 전후</td></tr>
+        <tr><td>700점대</td><td>70~75%</td><td>65~70%</td><td>LC 36~38/50 · RC 33~35/50</td></tr>
+        <tr><td>800점대</td><td>80~85%</td><td>75~80%</td><td>LC 40~43/50 · RC 38~40/50</td></tr>
+        <tr><td>900점대</td><td>90% 이상</td><td>85% 이상</td><td>LC 45/50 이상 · RC 43/50 이상</td></tr>
+      </tbody>
+    </table></div>
+    <p class="notice"><b>공식 환산표가 아닙니다.</b> 위 정답률과 정답 수는 공부 목표를 잡기 위한 이 사이트의 연습 기준이며, 실제 TOEIC® 점수나 합격·목표 달성을 보장하지 않습니다. 정답 수보다 <b>어느 파트에서 틀렸는지</b>를 함께 보세요.</p>
+
+    <h3>대표 샘플 4문항과 해설</h3>
+    <p>이 모의고사를 풀기 전에 문제 형식을 맛볼 수 있도록 네 문항을 골랐습니다. 아래 문항은 이 안내를 위해 새로 만든 연습용 예시이며, 모의고사 100문항과 겹치지 않고 실제 시험 문항도 아닙니다.</p>
+    <div class="ex">
+      <p><span class="eyebrow">Part 5 · 품사</span></p>
+      <p class="en">The newly hired engineer submitted a <span class="blank">&nbsp;</span> report on the safety inspection.</p>
+      <p class="en">(A) detail &nbsp; (B) detailed &nbsp; (C) details &nbsp; (D) in detail</p>
+      <details><summary>해설 보기</summary><p><span class="ok">정답 (B) detailed</span> <span class="ko">관사 a와 명사 report 사이에 들어가는 형용사 자리입니다. (A) detail과 (C) details는 명사, (D) in detail은 부사구라서 report를 꾸밀 수 없습니다.</span></p></details>
+    </div>
+    <div class="ex">
+      <p><span class="eyebrow">Part 5 · 접속사와 전치사</span></p>
+      <p class="en">The warehouse will remain closed <span class="blank">&nbsp;</span> the damaged roof is repaired.</p>
+      <p class="en">(A) during &nbsp; (B) despite &nbsp; (C) until &nbsp; (D) because of</p>
+      <details><summary>해설 보기</summary><p><span class="ok">정답 (C) until</span> <span class="ko">빈칸 뒤에 주어(the damaged roof)와 동사(is repaired)가 있는 완전한 절이므로 절을 이끄는 접속사 until입니다. during·despite·because of는 전치사라서 뒤에 명사구만 올 수 있습니다.</span></p></details>
+    </div>
+    <div class="ex">
+      <p><span class="eyebrow">Part 6 · 문장 넣기</span></p>
+      <p class="en">The city's annual volunteer fair will take place on September 12 at the community center. <span class="blank">&nbsp;</span> These groups will set up booths and answer questions from residents.</p>
+      <p class="en">(A) More than 30 local charities are expected to participate. &nbsp; (B) The community center opened in 1998.</p>
+      <p class="en">(C) Registration for next year's event will open in June. &nbsp; (D) Parking is limited on weekends.</p>
+      <details><summary>해설 보기</summary><p><span class="ok">정답 (A)</span> <span class="ko">뒤 문장의 These groups는 사람·단체의 복수 명사를 받습니다. (A)의 local charities가 These groups의 주인공이 되어야 흐름이 이어집니다. (B)는 장소 소개, (C)는 내년 일정, (D)는 주차 안내라서 뒤 문장과 연결되지 않습니다.</span></p></details>
+    </div>
+    <div class="ex">
+      <p><span class="eyebrow">Part 7 · 세부 사항</span></p>
+      <p class="en">[Memo] TO: All Staff · FROM: Marla Chen, Operations · RE: Shuttle service change</p>
+      <p class="en">Starting October 6, the morning shuttle will leave the Oak Street lot at 7:30 A.M., fifteen minutes earlier than before, because of road construction near the bridge. The afternoon schedule is unchanged. Employees who cannot use the earlier shuttle may request a transit pass from the operations office until Friday.</p>
+      <p class="en">Q. What is mentioned about the morning shuttle?</p>
+      <p class="en">(A) It will stop running next month. &nbsp; (B) It will leave earlier than it used to. &nbsp; (C) It will use a different route. &nbsp; (D) Its seats must be reserved.</p>
+      <details><summary>해설 보기</summary><p><span class="ok">정답 (B)</span> <span class="ko">“fifteen minutes earlier than before”가 평소보다 일찍 출발한다는 뜻입니다. (A)는 지문에 없고, (C)는 공사 언급은 있지만 노선이 바뀐다는 말은 없으며, (D) 예약 안내도 없습니다.</span></p></details>
+    </div>
+
+    <h3>모의고사 후 오답 복습 동선</h3>
+    <ol>
+      <li><b>결과 화면에서 틀린 문항만 보기</b>: 제출 후 <b>틀린 문항만</b> 필터를 눌러 문항별 해설과 함정 포인트를 확인합니다. 맞힌 문항도 근거가 맞았는지 잠깐 점검하세요.</li>
+      <li><b>Part 5 오답</b>: 문항당 20초 안에 품사·시제·접속사 문제를 끝내는 순서를 <a href="guide/part5-speed.html">Part 5 시간 줄이는 법</a>에서 다시 확인하고, 같은 유형을 <a href="index.html">학습하기</a>의 RC 풀기에서 다시 풀어 봅니다.</li>
+      <li><b>Part 7 시간 초과</b>: 세트별 시간 상한과 패러프레이즈 표를 <a href="guide/part7-time-management.html">Part 7 시간 배분과 근거 찾기</a>에서 점검합니다. 시간이 모자라 찍은 문항이 많았다면 이 가이드부터 보세요.</li>
+      <li><b>전체 배분 재정비</b>: LC·RC 120분 흐름과 우선순위 규칙은 <a href="guide/strategy.html">파트별 문제풀이 전략</a>에서 표로 정리했습니다.</li>
+      <li><b>하루 뒤 다시 풀기</b>: 결과 화면의 <b>처음부터 다시 풀기</b>로 같은 모의고사를 한 번 더 풉니다. 두 번째 풀이에서는 정답 수보다 시간이 어떻게 달라졌는지를 기록하세요.</li>
+    </ol>
+    <p class="muted">모의고사 기록은 이 브라우저에만 저장됩니다. 다른 기기로 옮기려면 <a href="index.html">학습하기</a> 설정 화면의 백업 코드를 사용하세요.</p>
+  </section>
   <div class="ad-slot bottom ad-gap-bottom" data-slot="bottom" aria-label="광고"><b>AD</b><span>하단 광고</span></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -376,6 +472,7 @@ function render(){
   $('#once').checked = S.once; $('#once').disabled = on && !S.done;
   $('#introBtns').innerHTML = !on ? '<button class="btn pri" data-a="start">시작하기 (60분)</button>' : S.done ? '' : `<button class="btn pri" data-a="resume">이어서 풀기</button><span class="muted" style="font-size:13px">${answered()}/100 문항 답함</span>`;
   $('#intro').hidden = on && !!S.done;
+  $('#mock-guide').hidden = on && !S.done;
   $('#exam').hidden = !on; $('#omr').hidden = !on; $('#bar').hidden = !on || !!S.done;
   $('#result').hidden = !S.done;
   $('#mk').classList.toggle('wide', on);

@@ -74,7 +74,14 @@ body.page .cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;marg
 body.page .cta p{margin:0;flex:1 1 220px;font-size:15px}
 body.page .btn{display:inline-block;background:var(--omr);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 18px;border-radius:10px}
 /* 표 */
-body.page .tbl{overflow-x:auto;margin:0 0 16px}
+body.page .tbl{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){body.page .tbl table{min-width:520px}}
+/* 접은 해설(자가 점검 정답) */
+body.page details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);margin:0 0 10px}
+body.page summary{cursor:pointer;font-weight:700;color:var(--omr)}
+body.page summary:focus-visible{outline:2px solid var(--omr);outline-offset:2px}
+body.page details[open] summary{margin-bottom:6px}
+body.page details p{margin:0}
 body.page table{border-collapse:collapse;width:100%;font-size:14.5px}
 body.page th,body.page td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 body.page th{font-weight:700;background:var(--chip);white-space:nowrap}
@@ -136,7 +143,7 @@ body.page .gtabs button{white-space:nowrap}
 
 /* 학습하기 첫 화면 아래 소개(검색엔진이 읽는 정적 글) */
 .site-intro{box-sizing:border-box;padding-block:8px 28px;font-family:var(--f-body);color:var(--ink);line-height:1.7;font-size:15px}
-.site-intro h2{font-family:var(--f-disp);font-size:19px;margin:0 0 8px;text-wrap:balance;word-break:keep-all}
+.site-intro h1,.site-intro h2{font-family:var(--f-disp);font-size:19px;line-height:inherit;margin:0 0 8px;text-wrap:balance;word-break:keep-all}
 .site-intro p,.site-intro li{word-break:keep-all;overflow-wrap:anywhere;color:var(--muted)}
 .site-intro p{margin:0 0 10px}
 .site-intro ul{margin:0 0 10px;padding-left:1.2em}
